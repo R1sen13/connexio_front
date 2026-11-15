@@ -1,3 +1,59 @@
+import { type FormEvent, useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth.ts';
+
 export function LoginPage() {
-  return <></>;
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const { signIn, isLoading, error } = useAuth();
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const result = await signIn({
+      email,
+      password,
+    });
+
+    if (result !== null) {
+      navigate('/profile');
+    }
+  }
+
+  return (
+    <main>
+      <div>Login</div>
+      <form onSubmit={handleSubmit}>
+        <label>
+          Email address
+          <input
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
+        </label>
+
+        <label>
+          Password
+          <input
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          required
+        </label>
+
+        {error ? <p>{error}</p> : null}
+
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? 'Signing in...' : 'Login'}
+        </button>
+      </form>
+
+      <Link to="/register">Register</Link>
+    </main>
+  );
 }

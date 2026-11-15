@@ -1,6 +1,6 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-type RequestOptions = RequestInit & {
+type RequestOptions = Omit<RequestInit, 'body'> & {
   body?: unknown;
 };
 
