@@ -36,18 +36,9 @@ Connexio is being built to make information easier to collect, connect and revis
 
 ## Tech Stack
 
-### Made with
+### Made with:
 
-- React
-- TypeScript
-- Vite
-- React Router
-
-### Also mentioned
-
-- CSS
-- Cookie-based authentication
-- REST API integration
+![Made with](https://skillicons.dev/icons?i=react,typescript,vite,css)
 
 ---
 
