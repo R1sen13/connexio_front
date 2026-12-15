@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.ts';
 import { getAuthFieldError, type AuthField } from '../components/auth/auth-validation.ts';
+import { AuthBackground } from '../components/auth/AuthBackground.tsx';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -46,12 +47,7 @@ export function LoginPage() {
 
   return (
     <main className="auth-page">
-      <div className="connection-lines" aria-hidden="true">
-        <span className="connection-line connection-line-one" />
-        <span className="connection-line connection-line-two" />
-        <span className="connection-line connection-line-three" />
-        <span className="connection-line connection-line-four" />
-      </div>
+      <AuthBackground />
       <section className="auth-card" aria-labelledby="login-title">
         <div className="auth-heading">
           <h1 id="login-title">Connexio</h1>
