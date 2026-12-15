@@ -23,37 +23,64 @@ export function LoginPage() {
   }
 
   return (
-    <main>
-      <div>Login</div>
-      <form onSubmit={handleSubmit}>
-        <label>
-          Email address
-          <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </label>
+    <main className="auth-page">
+      <section className="auth-card" aria-labelledby="login-title">
+        <div className="brand-mark" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
 
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          required
-        </label>
+        <div className="auth-heading">
+          <p className="eyebrow">Welcome back</p>
+          <h1 id="login-title">Войдите в Connexio</h1>
+          <p className="auth-subtitle">
+            Соберите свои идеи и знания в одном связанном пространстве.
+          </p>
+        </div>
 
-        {error ? <p>{error}</p> : null}
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <label className="form-field">
+            <span>Email address</span>
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </label>
 
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? 'Signing in...' : 'Login'}
-        </button>
-      </form>
+          <label className="form-field">
+            <span>Password</span>
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          </label>
 
-      <Link to="/register">Register</Link>
+          {error ? (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          <button className="auth-submit" type="submit" disabled={isLoading}>
+            {isLoading ? 'Signing in...' : 'Login'}
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          Еще нет аккаунта? <Link to="/register">Создать аккаунт</Link>
+        </p>
+      </section>
     </main>
   );
 }

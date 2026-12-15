@@ -2,9 +2,9 @@ import { Outlet } from 'react-router-dom';
 
 function App() {
   return (
-    <main>
+    <div className="app-shell">
       <Outlet />
-    </main>
+    </div>
   );
 }
 
