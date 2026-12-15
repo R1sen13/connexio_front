@@ -25,17 +25,10 @@ export function LoginPage() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="login-title">
-        <div className="brand-mark" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-
         <div className="auth-heading">
-          <p className="eyebrow">Welcome back</p>
-          <h1 id="login-title">Войдите в Connexio</h1>
+          <h1 id="login-title">Connexio</h1>
           <p className="auth-subtitle">
-            Соберите свои идеи и знания в одном связанном пространстве.
+            Bring your ideas and knowledge together in one connected space.
           </p>
         </div>
 
@@ -78,7 +71,7 @@ export function LoginPage() {
         </form>
 
         <p className="auth-switch">
-          Еще нет аккаунта? <Link to="/register">Создать аккаунт</Link>
+          Don't have an account? <Link to="/register">Create an account</Link>
         </p>
       </section>
     </main>

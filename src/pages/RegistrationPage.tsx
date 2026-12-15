@@ -25,17 +25,10 @@ export function RegistrationPage() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="register-title">
-        <div className="brand-mark" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-
         <div className="auth-heading">
-          <p className="eyebrow">Start connecting</p>
-          <h1 id="register-title">Создайте свой Connexio</h1>
+          <h1 id="register-title">Connexio</h1>
           <p className="auth-subtitle">
-            Храните заметки, документы и конспекты так, чтобы всё нужное было под рукой.
+            Keep your notes, documents, and study materials connected and close at hand.
           </p>
         </div>
 
@@ -58,7 +51,7 @@ export function RegistrationPage() {
             <input
               type="password"
               name="password"
-              placeholder="Минимум 6 символов"
+              placeholder="Minimum 6 characters"
               autoComplete="new-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -79,7 +72,7 @@ export function RegistrationPage() {
         </form>
 
         <p className="auth-switch">
-          Уже есть аккаунт? <Link to="/login">Войти</Link>
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </section>
     </main>
