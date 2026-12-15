@@ -1,7 +1,6 @@
 export function AuthBackground() {
   return (
     <>
-      <div className="ambient-glow" aria-hidden="true" />
       <div className="flow-lines" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
           <g className="flow-line-set">

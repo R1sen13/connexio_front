@@ -53,23 +53,9 @@ a {
   align-content: center;
   padding: 32px 20px;
   background:
-    radial-gradient(circle at 50% -10%, rgba(216, 222, 230, 0.08), transparent 38%),
-    radial-gradient(circle at 10% 100%, rgba(126, 137, 151, 0.09), transparent 30%), #111315;
-}
-
-.ambient-glow {
-  position: absolute;
-  z-index: 0;
-  width: min(38vw, 520px);
-  height: min(38vw, 520px);
-  min-width: 280px;
-  min-height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(224, 230, 237, 0.12), transparent 68%);
-  filter: blur(24px);
-  opacity: 0.72;
-  pointer-events: none;
-  animation: perimeter-glow 18s ease-in-out infinite;
+    radial-gradient(ellipse 32% 80% at 0% 50%, rgba(224, 230, 237, 0.08), transparent 70%),
+    radial-gradient(ellipse 32% 80% at 100% 50%, rgba(224, 230, 237, 0.06), transparent 70%),
+    radial-gradient(ellipse 65% 28% at 50% 0%, rgba(216, 222, 230, 0.06), transparent 70%), #111315;
 }
 
 .flow-lines {
@@ -96,37 +82,6 @@ a {
 
 .flow-line-set-lower {
   stroke: rgba(165, 175, 187, 0.14);
-}
-
-@keyframes perimeter-glow {
-  0%,
-  100% {
-    top: 24%;
-    left: -14%;
-  }
-
-  25% {
-    top: 68%;
-    left: 8%;
-  }
-
-  50% {
-    top: 68%;
-    left: 66%;
-  }
-
-  75% {
-    top: 7%;
-    left: 78%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient-glow {
-    animation: none;
-    top: 24%;
-    left: -14%;
-  }
 }
 
 .auth-card {
