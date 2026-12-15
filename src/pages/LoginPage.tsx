@@ -1,16 +1,30 @@
 import { type FormEvent, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.ts';
+import { getAuthFieldError, type AuthField } from '../components/auth/auth-validation.ts';
 
 export function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [touched, setTouched] = useState<Record<AuthField, boolean>>({
+    email: false,
+    password: false,
+  });
 
   const { signIn, isLoading, error } = useAuth();
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const emailError = getAuthFieldError('email', email);
+    const passwordError = getAuthFieldError('password', password);
+
+    setTouched({ email: true, password: true });
+
+    if (emailError || passwordError) {
+      return;
+    }
 
     const result = await signIn({
       email,
@@ -20,6 +34,14 @@ export function LoginPage() {
     if (result !== null) {
       navigate('/profile');
     }
+  }
+
+  const emailError = touched.email ? getAuthFieldError('email', email) : '';
+  const passwordError = touched.password ? getAuthFieldError('password', password) : '';
+  const formError = error === 'Invalid credentials' ? 'Invalid email or password' : error;
+
+  function handleBlur(field: AuthField) {
+    setTouched((current) => ({ ...current, [field]: true }));
   }
 
   return (
@@ -33,7 +55,7 @@ export function LoginPage() {
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit}>
-          <label className="form-field">
+          <label className={`form-field ${emailError ? 'has-error' : ''}`}>
             <span>Email address</span>
             <input
               type="email"
@@ -42,11 +64,19 @@ export function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              onBlur={() => handleBlur('email')}
+              aria-invalid={Boolean(emailError)}
+              aria-describedby={emailError ? 'login-email-error' : undefined}
               required
             />
+            {emailError ? (
+              <span className="field-error" id="login-email-error">
+                {emailError}
+              </span>
+            ) : null}
           </label>
 
-          <label className="form-field">
+          <label className={`form-field ${passwordError ? 'has-error' : ''}`}>
             <span>Password</span>
             <input
               type="password"
@@ -55,13 +85,21 @@ export function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              onBlur={() => handleBlur('password')}
+              aria-invalid={Boolean(passwordError)}
+              aria-describedby={passwordError ? 'login-password-error' : undefined}
               required
             />
+            {passwordError ? (
+              <span className="field-error" id="login-password-error">
+                {passwordError}
+              </span>
+            ) : null}
           </label>
 
-          {error ? (
+          {formError ? (
             <p className="form-error" role="alert">
-              {error}
+              {formError}
             </p>
           ) : null}
 
