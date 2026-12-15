@@ -7,8 +7,8 @@
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
-  color: #f5f0ff;
-  background: #100d18;
+  color: #f1f3f5;
+  background: #111315;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -27,7 +27,7 @@ body,
 
 body {
   min-height: 100vh;
-  background: #100d18;
+  background: #111315;
 }
 
 button,
@@ -53,23 +53,69 @@ a {
   align-content: center;
   padding: 32px 20px;
   background:
-    radial-gradient(circle at 50% -10%, rgba(143, 92, 255, 0.18), transparent 38%),
-    radial-gradient(circle at 10% 100%, rgba(93, 46, 167, 0.18), transparent 30%), #100d18;
+    radial-gradient(circle at 50% -10%, rgba(216, 222, 230, 0.08), transparent 38%),
+    radial-gradient(circle at 10% 100%, rgba(126, 137, 151, 0.09), transparent 30%), #111315;
 }
 
-.auth-page::after {
+.connection-lines {
   position: absolute;
-  width: 280px;
-  height: 280px;
-  border: 1px solid rgba(189, 154, 255, 0.1);
-  border-radius: 50%;
-  content: '';
+  inset: 0;
   pointer-events: none;
 }
 
-.auth-page::after {
-  right: -110px;
-  bottom: -170px;
+.connection-line {
+  position: absolute;
+  height: 0;
+  border-top: 1px dashed rgba(185, 194, 205, 0.2);
+  transform-origin: left center;
+}
+
+.connection-line::before,
+.connection-line::after {
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(185, 194, 205, 0.28);
+  border-radius: 50%;
+  background: #111315;
+  content: '';
+}
+
+.connection-line::before {
+  left: -3px;
+}
+
+.connection-line::after {
+  right: -3px;
+}
+
+.connection-line-one {
+  top: 24%;
+  left: 12%;
+  width: 92px;
+  transform: rotate(-28deg);
+}
+
+.connection-line-two {
+  top: 22%;
+  right: 12%;
+  width: 76px;
+  transform: rotate(22deg);
+}
+
+.connection-line-three {
+  bottom: 21%;
+  left: 9%;
+  width: 106px;
+  transform: rotate(19deg);
+}
+
+.connection-line-four {
+  right: 10%;
+  bottom: 24%;
+  width: 84px;
+  transform: rotate(-25deg);
 }
 
 .auth-card {
@@ -77,9 +123,9 @@ a {
   z-index: 1;
   width: min(100%, 456px);
   padding: 42px;
-  border: 1px solid rgba(190, 163, 255, 0.16);
+  border: 1px solid rgba(210, 216, 224, 0.14);
   border-radius: 28px;
-  background: linear-gradient(145deg, rgba(47, 30, 75, 0.98), rgba(31, 21, 54, 0.98));
+  background: linear-gradient(145deg, rgba(43, 47, 53, 0.98), rgba(27, 30, 35, 0.98));
   box-shadow:
     0 26px 90px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -88,7 +134,7 @@ a {
 .auth-heading h1 {
   max-width: 360px;
   margin: 8px 0 12px;
-  color: #fffaff;
+  color: #f5f7f9;
   font-size: clamp(2rem, 5vw, 2.45rem);
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -97,7 +143,7 @@ a {
 .auth-subtitle {
   max-width: 340px;
   margin: 0;
-  color: #ad9fbe;
+  color: #a9b0ba;
   font-size: 0.94rem;
   line-height: 1.55;
 }
@@ -111,7 +157,7 @@ a {
 .form-field {
   display: grid;
   gap: 8px;
-  color: #d7cce5;
+  color: #d0d5dc;
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -119,12 +165,12 @@ a {
 .form-field input {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid rgba(198, 169, 255, 0.16);
+  border: 1px solid rgba(194, 202, 212, 0.16);
   border-radius: 14px;
   outline: none;
-  color: #f8f2ff;
-  background: rgba(14, 10, 25, 0.5);
-  caret-color: #c09cff;
+  color: #f4f6f8;
+  background: rgba(12, 14, 17, 0.58);
+  caret-color: #c7ced7;
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
@@ -132,17 +178,17 @@ a {
 }
 
 .form-field input::placeholder {
-  color: #776b88;
+  color: #707984;
 }
 
 .form-field input:hover {
-  border-color: rgba(198, 169, 255, 0.32);
+  border-color: rgba(194, 202, 212, 0.32);
 }
 
 .form-field input:focus {
-  border-color: #a77af5;
-  background: rgba(14, 10, 25, 0.72);
-  box-shadow: 0 0 0 4px rgba(167, 122, 245, 0.14);
+  border-color: #aeb8c4;
+  background: rgba(12, 14, 17, 0.78);
+  box-shadow: 0 0 0 4px rgba(174, 184, 196, 0.14);
 }
 
 .form-field.has-error input {
@@ -166,9 +212,9 @@ a {
   padding: 14px 18px;
   border: 0;
   border-radius: 14px;
-  color: #1b1229;
-  background: linear-gradient(135deg, #d2b7ff, #9d71ee);
-  box-shadow: 0 10px 24px rgba(133, 87, 220, 0.25);
+  color: #17191c;
+  background: linear-gradient(135deg, #e0e4e9, #9ca6b2);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
   cursor: pointer;
   font-weight: 800;
   transition:
@@ -178,14 +224,14 @@ a {
 }
 
 .auth-submit:hover:not(:disabled) {
-  box-shadow: 0 14px 30px rgba(133, 87, 220, 0.35);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
   filter: brightness(1.05);
   transform: translateY(-1px);
 }
 
 .auth-submit:focus-visible,
 .auth-switch a:focus-visible {
-  outline: 3px solid rgba(210, 183, 255, 0.55);
+  outline: 3px solid rgba(213, 220, 228, 0.55);
   outline-offset: 3px;
 }
 
@@ -207,19 +253,19 @@ a {
 
 .auth-switch {
   margin: 26px 0 0;
-  color: #988ba9;
+  color: #929aa5;
   font-size: 0.86rem;
   text-align: center;
 }
 
 .auth-switch a {
-  color: #c5a5ff;
+  color: #c6ced8;
   font-weight: 700;
   text-decoration: none;
 }
 
 .auth-switch a:hover {
-  color: #e0d1ff;
+  color: #eef1f4;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

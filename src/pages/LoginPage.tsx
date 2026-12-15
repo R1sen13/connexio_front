@@ -46,6 +46,12 @@ export function LoginPage() {
 
   return (
     <main className="auth-page">
+      <div className="connection-lines" aria-hidden="true">
+        <span className="connection-line connection-line-one" />
+        <span className="connection-line connection-line-two" />
+        <span className="connection-line connection-line-three" />
+        <span className="connection-line connection-line-four" />
+      </div>
       <section className="auth-card" aria-labelledby="login-title">
         <div className="auth-heading">
           <h1 id="login-title">Connexio</h1>
