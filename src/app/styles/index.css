@@ -2,6 +2,11 @@
   font-family: 'Jersey 25', sans-serif;
   color: #ffffff;
   background: #000000;
+  /* Tune the cube positions and animation here. */
+  --auth-cubes-login-y: -1000px;
+  --auth-cubes-register-y: -375px;
+  --auth-cubes-transition-duration: 500ms;
+  --auth-cubes-transition-easing: ease-in;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -214,18 +219,31 @@ a {
 }
 
 .auth-visual {
+  position: relative;
   min-width: 0;
   min-height: 100%;
   overflow: hidden;
   background: #000000;
 }
 
+.auth-page--login {
+  --auth-cubes-y: var(--auth-cubes-login-y);
+}
+
+.auth-page--register {
+  --auth-cubes-y: var(--auth-cubes-register-y);
+}
+
 .auth-visual img {
   display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
+  height: auto;
+  transform: translate3d(0, var(--auth-cubes-y), 0);
+  transition: transform var(--auth-cubes-transition-duration) var(--auth-cubes-transition-easing);
+  will-change: transform;
 }
 
 @media (max-width: 760px) {
@@ -274,7 +292,13 @@ a {
   }
 
   .auth-visual img {
-    object-position: center top;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-visual img {
+    transition: none;
   }
 }
 
