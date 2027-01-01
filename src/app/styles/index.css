@@ -2,9 +2,9 @@
   font-family: 'Jersey 25', sans-serif;
   color: #ffffff;
   background: #000000;
-  /* Tune the cube positions and animation here. */
-  --auth-cubes-login-y: -1000px;
-  --auth-cubes-register-y: -375px;
+  /* Figma Y / 1080 * 100. Tune these values and the animation below. */
+  --auth-cubes-login-y: -92.5925926%;
+  --auth-cubes-register-y: -34.7222222%;
   --auth-cubes-transition-duration: 500ms;
   --auth-cubes-transition-easing: ease-in;
   font-synthesis: none;
@@ -293,12 +293,6 @@ a {
 
   .auth-visual img {
     width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .auth-visual img {
-    transition: none;
   }
 }
 
