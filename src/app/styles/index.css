@@ -182,7 +182,7 @@ a {
 .auth-submit {
   color: #000000;
   background: #ffffff;
-  box-shadow: 8px 8px 0 #707070;
+  box-shadow: 4px 4px 0 #707070;
   cursor: pointer;
 }
 
@@ -194,12 +194,12 @@ a {
 .auth-submit:hover:not(:disabled),
 .auth-secondary:hover {
   color: #000000;
-  background: #d9d9d9;
+  background: #ffffff;
   transform: translate(-2px, -2px);
 }
 
 .auth-submit:hover:not(:disabled) {
-  box-shadow: 10px 10px 0 #707070;
+  box-shadow: 6px 6px 0 #707070;
 }
 
 .auth-submit:focus-visible,
