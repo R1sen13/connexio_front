@@ -2,10 +2,9 @@
   font-family: 'Jersey 25', sans-serif;
   color: #ffffff;
   background: #000000;
-  /* Figma Y / 1080 * 100. Tune these values and the animation below. */
-  --auth-cubes-login-y: -92.5925926%;
-  --auth-cubes-register-y: -34.7222222%;
-  --auth-cubes-transition-duration: 500ms;
+  --auth-cubes-login-y: -40%;
+  --auth-cubes-register-y: -15%;
+  --auth-cubes-transition-duration: 750ms;
   --auth-cubes-transition-easing: ease-in;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -239,7 +238,7 @@ a {
   position: absolute;
   top: 0;
   left: 0;
-  width: 120%;
+  width: 130%;
   height: auto;
   transform: translate3d(0, var(--auth-cubes-y), 0);
   transition: transform var(--auth-cubes-transition-duration) var(--auth-cubes-transition-easing);
