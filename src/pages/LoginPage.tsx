@@ -41,11 +41,6 @@ export function LoginPage() {
 
   return (
     <>
-      <div className="auth-heading">
-        <p className="auth-brand">Connexio.</p>
-        <h1 id="login-title">Log in</h1>
-      </div>
-
       <form className="auth-form" onSubmit={handleSubmit}>
         <label className={`form-field ${emailError ? 'has-error' : ''}`}>
           <span>Email</span>
