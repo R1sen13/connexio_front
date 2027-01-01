@@ -239,7 +239,7 @@ a {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 120%;
   height: auto;
   transform: translate3d(0, var(--auth-cubes-y), 0);
   transition: transform var(--auth-cubes-transition-duration) var(--auth-cubes-transition-easing);
