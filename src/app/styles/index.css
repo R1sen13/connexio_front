@@ -5,7 +5,7 @@
   --auth-cubes-login-y: -40%;
   --auth-cubes-register-y: -15%;
   --auth-cubes-transition-duration: 750ms;
-  --auth-cubes-transition-easing: ease-in;
+  --auth-cubes-transition-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
