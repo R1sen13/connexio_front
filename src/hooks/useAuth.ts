@@ -1,6 +1,19 @@
 import { useCallback, useState } from 'react';
-import type { AuthenticationData, ProfileResponse, RegistrationData } from '../types/auth.types.ts';
-import { getProfile, login, logout, register } from '../api/auth.api.ts';
+import type {
+  AuthenticationData,
+  ChangePasswordData,
+  ProfileResponse,
+  RegistrationData,
+  UpdateProfileData,
+} from '../types/auth.types.ts';
+import {
+  changePassword as changePasswordRequest,
+  getProfile,
+  login,
+  logout,
+  register,
+  updateProfile as updateProfileRequest,
+} from '../api/auth.api.ts';
 
 export function useAuth() {
   const [user, setUser] = useState<ProfileResponse | null>(null);
@@ -57,6 +70,26 @@ export function useAuth() {
     return profile;
   }, [execute]);
 
+  const updateProfile = useCallback(
+    async (data: UpdateProfileData) => {
+      const profile = await execute(() => updateProfileRequest(data));
+
+      if (profile) {
+        setUser(profile);
+      }
+
+      return profile;
+    },
+    [execute],
+  );
+
+  const changePassword = useCallback(
+    (data: ChangePasswordData) => execute(() => changePasswordRequest(data)),
+    [execute],
+  );
+
+  const clearError = useCallback(() => setError(null), []);
+
   return {
     user,
     isLoading,
@@ -66,5 +99,8 @@ export function useAuth() {
     signUp,
     signOut,
     loadProfile,
+    updateProfile,
+    changePassword,
+    clearError,
   };
 }

@@ -1,10 +1,29 @@
-import { useEffect } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.ts';
 
+type ProfileModal = 'info' | 'password' | null;
+
 export function ProfilePage() {
   const navigate = useNavigate();
-  const { user, isLoading, loadProfile, signOut } = useAuth();
+  const {
+    user,
+    isLoading,
+    error,
+    loadProfile,
+    signOut,
+    updateProfile,
+    changePassword,
+    clearError,
+  } = useAuth();
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [modal, setModal] = useState<ProfileModal>(null);
+  const [nickname, setNickname] = useState('');
+  const [email, setEmail] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [modalError, setModalError] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -28,6 +47,61 @@ export function ProfilePage() {
     }
   }
 
+  function openModal(nextModal: Exclude<ProfileModal, null>) {
+    clearError();
+    setModalError(null);
+    setModal(nextModal);
+
+    if (nextModal === 'info' && user) {
+      setNickname(user.nickname);
+      setEmail(user.email);
+    }
+  }
+
+  function closeModal() {
+    setModal(null);
+    setModalError(null);
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+  }
+
+  async function handleInfoSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const profile = await updateProfile({
+      nickname: nickname.trim(),
+      email: email.trim(),
+    });
+
+    if (profile) {
+      closeModal();
+    }
+  }
+
+  async function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (newPassword.length < 6) {
+      setModalError('New password must contain at least 6 characters.');
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setModalError('New passwords do not match.');
+      return;
+    }
+
+    const result = await changePassword({
+      password: currentPassword,
+      newPassword,
+    });
+
+    if (result) {
+      closeModal();
+    }
+  }
+
   if (!user) {
     return (
       <main className="profile-page profile-page--loading">
@@ -37,11 +111,21 @@ export function ProfilePage() {
   }
 
   return (
-    <main className="profile-page">
+    <main className={`profile-page${isSidebarCollapsed ? ' profile-page--collapsed' : ''}`}>
       <aside className="profile-sidebar">
-        <button className="profile-brand" type="button" onClick={() => navigate('/profile')}>
-          Connexio.
-        </button>
+        <div className="profile-sidebar-header">
+          <button className="profile-brand" type="button" onClick={() => navigate('/profile')}>
+            Connexio.
+          </button>
+          <button
+            className="profile-sidebar-toggle"
+            type="button"
+            aria-label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            onClick={() => setIsSidebarCollapsed((collapsed) => !collapsed)}
+          >
+            {isSidebarCollapsed ? '»' : '«'}
+          </button>
+        </div>
 
         <div className="profile-sidebar-actions">
           <button
@@ -59,13 +143,13 @@ export function ProfilePage() {
       </aside>
 
       <section className="profile-main" aria-labelledby="profile-title">
-        <img className="profile-cubes" src="/right-cube-group.svg" alt="" />
-
         <div className="profile-content">
           <h1 id="profile-title">Profile</h1>
 
           <div className="profile-avatar-row">
-            <div className="profile-avatar" aria-label="Avatar placeholder" role="img" />
+            <div className="profile-avatar" aria-label="Avatar placeholder" role="img">
+              <span>?</span>
+            </div>
             <div className="profile-avatar-actions">
               <button className="profile-button" type="button" disabled>
                 Change avatar
@@ -88,15 +172,108 @@ export function ProfilePage() {
           </div>
 
           <div className="profile-actions">
-            <button className="profile-button" type="button" disabled>
+            <button className="profile-button" type="button" onClick={() => openModal('info')}>
               Change info
             </button>
-            <button className="profile-button" type="button" disabled>
+            <button className="profile-button" type="button" onClick={() => openModal('password')}>
               Change password
             </button>
           </div>
         </div>
       </section>
+
+      {modal && (
+        <div className="profile-modal-backdrop" role="presentation" onMouseDown={closeModal}>
+          <section
+            className="profile-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-modal-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <div className="profile-modal-header">
+              <h2 id="profile-modal-title">
+                {modal === 'info' ? 'Change info' : 'Change password'}
+              </h2>
+              <button className="profile-modal-close" type="button" onClick={closeModal}>
+                ×
+              </button>
+            </div>
+
+            <form
+              className="profile-modal-form"
+              noValidate
+              onSubmit={modal === 'info' ? handleInfoSubmit : handlePasswordSubmit}
+            >
+              {modal === 'info' ? (
+                <>
+                  <label className="profile-modal-field">
+                    Nickname
+                    <input
+                      value={nickname}
+                      onChange={(event) => setNickname(event.target.value)}
+                      minLength={3}
+                      maxLength={32}
+                      required
+                    />
+                  </label>
+                  <label className="profile-modal-field">
+                    Email
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      required
+                    />
+                  </label>
+                </>
+              ) : (
+                <>
+                  <label className="profile-modal-field">
+                    Current password
+                    <input
+                      type="password"
+                      value={currentPassword}
+                      onChange={(event) => setCurrentPassword(event.target.value)}
+                      required
+                    />
+                  </label>
+                  <label className="profile-modal-field">
+                    New password
+                    <input
+                      type="password"
+                      value={newPassword}
+                      onChange={(event) => setNewPassword(event.target.value)}
+                      minLength={6}
+                      required
+                    />
+                  </label>
+                  <label className="profile-modal-field">
+                    Repeat new password
+                    <input
+                      type="password"
+                      value={confirmPassword}
+                      onChange={(event) => setConfirmPassword(event.target.value)}
+                      required
+                    />
+                  </label>
+                </>
+              )}
+
+              {(modalError || error) && (
+                <p className="profile-modal-error">{modalError || error}</p>
+              )}
+              <button
+                className="profile-button profile-modal-submit"
+                type="submit"
+                disabled={isLoading}
+              >
+                Save changes
+              </button>
+            </form>
+          </section>
+        </div>
+      )}
     </main>
   );
 }

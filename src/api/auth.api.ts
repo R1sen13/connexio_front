@@ -1,8 +1,10 @@
 import type {
   AuthenticationData,
   AuthResponse,
+  ChangePasswordData,
   ProfileResponse,
   RegistrationData,
+  UpdateProfileData,
 } from '../types/auth.types.ts';
 import { httpClient } from './http-client.ts';
 
@@ -22,6 +24,20 @@ export function register(data: RegistrationData) {
 
 export function getProfile() {
   return httpClient<ProfileResponse>('/auth/me');
+}
+
+export function updateProfile(data: UpdateProfileData) {
+  return httpClient<ProfileResponse>('/auth/me', {
+    method: 'PATCH',
+    body: data,
+  });
+}
+
+export function changePassword(data: ChangePasswordData) {
+  return httpClient<AuthResponse>('/auth/password', {
+    method: 'PATCH',
+    body: data,
+  });
 }
 
 export function refresh() {
