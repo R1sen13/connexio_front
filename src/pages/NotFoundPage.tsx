@@ -13,6 +13,7 @@ export function NotFoundPage() {
       <section className="not-found-message">
         <h1 id="not-found-title">404</h1>
         <p>Page was not found</p>
+        <small>Oops did not implement page for this link.</small>
       </section>
     </main>
   );

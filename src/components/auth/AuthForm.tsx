@@ -63,7 +63,7 @@ export function AuthForm({ variant }: AuthFormProps) {
   const formError = errorVariant === variant ? error : null;
 
   return (
-    <form className={`auth-form auth-form--${variant}`} onSubmit={handleSubmit}>
+    <form className={`auth-form auth-form--${variant}`} onSubmit={handleSubmit} noValidate>
       <label
         className={`form-field auth-nickname-field ${variant === 'register' ? 'is-visible' : 'is-hidden'} ${nicknameError ? 'has-error' : ''}`}
         aria-hidden={variant !== 'register'}

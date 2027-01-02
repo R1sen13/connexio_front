@@ -64,7 +64,7 @@ a {
 }
 
 .auth-heading {
-  margin-bottom: clamp(48px, 4.5vw, 86px);
+  margin-bottom: clamp(28px, 3vw, 58px);
 }
 
 .auth-brand {
@@ -117,9 +117,9 @@ a {
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  clip-path: inset(0 0 100% 0);
+  clip-path: inset(100% 0 0 0);
   pointer-events: none;
-  transform: translateY(-18px);
+  transform: translateY(18px);
   transition:
     max-height 420ms cubic-bezier(0.34, 1.1, 0.64, 1),
     opacity 220ms ease,
@@ -197,6 +197,10 @@ a {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
   gap: clamp(16px, 1.5vw, 28px);
   margin-top: 0;
+}
+
+.auth-form > .auth-actions {
+  margin-top: clamp(28px, 2.4vw, 48px);
 }
 
 .auth-submit,
@@ -311,13 +315,13 @@ a {
 .not-found-cubes--left {
   bottom: -15%;
   left: -8%;
-  width: 45vw;
+  width: 90vw;
 }
 
 .not-found-cubes--right {
   top: -4%;
   right: -5%;
-  width: 40vw;
+  width: 80vw;
 }
 
 .not-found-message {
@@ -345,6 +349,13 @@ a {
   letter-spacing: 0.03em;
 }
 
+.not-found-message small {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(0.55rem, 0.7vw, 0.9rem);
+  letter-spacing: 0.03em;
+}
+
 @media (max-width: 760px) {
   .auth-page {
     padding: 0;
@@ -366,7 +377,7 @@ a {
   }
 
   .auth-heading {
-    margin-bottom: 42px;
+    margin-bottom: 32px;
   }
 
   .auth-form {
@@ -402,13 +413,13 @@ a {
   .not-found-cubes--left {
     bottom: -6%;
     left: -22%;
-    width: 70vw;
+    width: 140vw;
   }
 
   .not-found-cubes--right {
     top: 8%;
     right: -24%;
-    width: 70vw;
+    width: 140vw;
   }
 
   .not-found-message {
