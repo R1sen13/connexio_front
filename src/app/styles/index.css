@@ -64,7 +64,7 @@ a {
 }
 
 .auth-heading {
-  margin-bottom: clamp(28px, 3vw, 58px);
+  margin-bottom: clamp(20px, 3vw, 20px);
 }
 
 .auth-brand {
@@ -313,14 +313,14 @@ a {
 }
 
 .not-found-cubes--left {
-  bottom: -50%;
+  bottom: -52%;
   left: -60%;
   width: 110vw;
 }
 
 .not-found-cubes--right {
-  top: -100%;
-  right: -40%;
+  top: -110%;
+  right: -45%;
   width: 90vw;
 }
 
@@ -344,17 +344,17 @@ a {
 }
 
 .not-found-message p {
-  margin: clamp(10px, 1vw, 20px) 0 0;
-  font-size: clamp(2rem, 3.2vw, 4rem);
+  margin: clamp(-12px, 1vw, -12px) 0 0;
+  font-size: clamp(5rem, 3.2vw, 5rem);
   line-height: 0.9;
   letter-spacing: 0.03em;
 }
 
 .not-found-message small {
   display: block;
-  margin-top: 4px;
+  margin-top: 0px;
   color: #707070;
-  font-size: clamp(1rem, 1.4vw, 1.75rem);
+  font-size: clamp(2rem, 1.4vw, 2rem);
   line-height: 1;
   letter-spacing: 0.03em;
 }
