@@ -145,11 +145,7 @@ export function ProfilePage() {
                 ↪
               </span>
             </button>
-            <button
-              className="button button--neutral profile-sidebar-button"
-              type="button"
-              disabled
-            >
+            <button className="button button--neutral profile-sidebar-button" type="button">
               <span className="profile-button-label">Settings</span>
               <span className="profile-button-icon" aria-hidden="true">
                 ⚙
