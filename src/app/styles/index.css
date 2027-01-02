@@ -456,7 +456,7 @@ a {
 }
 
 .profile-page--collapsed .profile-sidebar-toggle {
-  transform: translateX(-4px);
+  transform: translateX(-10px);
 }
 
 .profile-page--collapsed .profile-sidebar-toggle:hover {
@@ -572,7 +572,7 @@ a {
 .profile-page--collapsed .profile-sidebar-actions {
   flex-direction: column;
   align-items: center;
-  transform: translateY(-10px);
+  transform: translateY(-45px);
 }
 
 .profile-page--collapsed .profile-button-icon {
