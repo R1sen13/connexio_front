@@ -118,20 +118,29 @@ export function ProfilePage() {
             Connexio.
           </button>
           <button
-            className="button button--neutral profile-sidebar-toggle"
+            className="profile-sidebar-toggle"
             type="button"
             aria-label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setIsSidebarCollapsed((collapsed) => !collapsed)}
           >
-            {isSidebarCollapsed ? '»' : '«'}
+            <img
+              src="/closing-sidebar-icon.svg"
+              alt=""
+              className={isSidebarCollapsed ? 'is-reversed' : ''}
+            />
           </button>
         </div>
 
         <div className="profile-sidebar-bottom">
-          <div className="profile-sidebar-user">
+          <button
+            className="profile-sidebar-user"
+            type="button"
+            aria-label={`Open ${user.nickname} profile`}
+            onClick={() => navigate('/profile')}
+          >
             <div className="profile-sidebar-avatar" aria-label="Avatar placeholder" role="img" />
             <span className="profile-sidebar-nickname">{user.nickname}</span>
-          </div>
+          </button>
 
           <div className="profile-sidebar-actions">
             <button
@@ -141,9 +150,7 @@ export function ProfilePage() {
               disabled={isLoading}
             >
               <span className="profile-button-label">Log out</span>
-              <span className="profile-button-icon" aria-hidden="true">
-                ↪
-              </span>
+              <img className="profile-button-icon" src="/log-out-button.svg" alt="" />
             </button>
             <button className="button button--neutral profile-sidebar-button" type="button">
               <span className="profile-button-label">Settings</span>
