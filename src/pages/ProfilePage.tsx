@@ -2,7 +2,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.ts';
 
-type ProfileModal = 'info' | 'password' | null;
+type ProfileModal = 'confirm-info' | 'password' | null;
 
 export function ProfilePage() {
   const navigate = useNavigate();
@@ -29,6 +29,11 @@ export function ProfilePage() {
     let isMounted = true;
 
     void loadProfile().then((profile) => {
+      if (isMounted && profile) {
+        setNickname(profile.nickname);
+        setEmail(profile.email);
+      }
+
       if (isMounted && !profile) {
         navigate('/login', { replace: true });
       }
@@ -47,15 +52,20 @@ export function ProfilePage() {
     }
   }
 
-  function openModal(nextModal: Exclude<ProfileModal, null>) {
+  function openPasswordModal() {
     clearError();
     setModalError(null);
-    setModal(nextModal);
+    setModal('password');
+  }
 
-    if (nextModal === 'info' && user) {
-      setNickname(user.nickname);
-      setEmail(user.email);
+  function requestInfoChange() {
+    if (!user || (nickname.trim() === user.nickname && email.trim() === user.email)) {
+      return;
     }
+
+    clearError();
+    setModalError(null);
+    setModal('confirm-info');
   }
 
   function closeModal() {
@@ -66,9 +76,7 @@ export function ProfilePage() {
     setConfirmPassword('');
   }
 
-  async function handleInfoSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
+  async function handleInfoConfirm() {
     const profile = await updateProfile({
       nickname: nickname.trim(),
       email: email.trim(),
@@ -152,7 +160,10 @@ export function ProfilePage() {
               <span className="profile-button-label">Log out</span>
               <img className="profile-button-icon" src="/log-out-button.svg" alt="" />
             </button>
-            <button className="button button--neutral profile-sidebar-button" type="button">
+            <button
+              className="button button--neutral profile-sidebar-button profile-settings-button"
+              type="button"
+            >
               <span className="profile-button-label">Settings</span>
               <span className="profile-button-icon" aria-hidden="true">
                 ⚙
@@ -181,27 +192,32 @@ export function ProfilePage() {
           <div className="profile-fields">
             <div className="profile-field">
               <span>Nickname</span>
-              <output>{user.nickname}</output>
+              <input
+                className="profile-field-input"
+                value={nickname}
+                onChange={(event) => setNickname(event.target.value)}
+                minLength={3}
+                maxLength={32}
+                aria-label="Nickname"
+              />
             </div>
             <div className="profile-field">
               <span>Email</span>
-              <output>{user.email}</output>
+              <input
+                className="profile-field-input"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-label="Email"
+              />
             </div>
           </div>
 
           <div className="profile-actions">
-            <button
-              className="button button--submit"
-              type="button"
-              onClick={() => openModal('info')}
-            >
+            <button className="button button--submit" type="button" onClick={requestInfoChange}>
               Change info
             </button>
-            <button
-              className="button button--neutral"
-              type="button"
-              onClick={() => openModal('password')}
-            >
+            <button className="button button--neutral" type="button" onClick={openPasswordModal}>
               Change password
             </button>
           </div>
@@ -219,84 +235,71 @@ export function ProfilePage() {
           >
             <div className="profile-modal-header">
               <h2 id="profile-modal-title">
-                {modal === 'info' ? 'Change info' : 'Change password'}
+                {modal === 'confirm-info' ? 'Apply changes?' : 'Change password'}
               </h2>
               <button className="profile-modal-close" type="button" onClick={closeModal}>
                 ×
               </button>
             </div>
 
-            <form
-              className="profile-modal-form"
-              noValidate
-              onSubmit={modal === 'info' ? handleInfoSubmit : handlePasswordSubmit}
-            >
-              {modal === 'info' ? (
-                <>
-                  <label className="profile-modal-field">
-                    Nickname
-                    <input
-                      value={nickname}
-                      onChange={(event) => setNickname(event.target.value)}
-                      minLength={3}
-                      maxLength={32}
-                      required
-                    />
-                  </label>
-                  <label className="profile-modal-field">
-                    Email
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      required
-                    />
-                  </label>
-                </>
-              ) : (
-                <>
-                  <label className="profile-modal-field">
-                    Current password
-                    <input
-                      type="password"
-                      value={currentPassword}
-                      onChange={(event) => setCurrentPassword(event.target.value)}
-                      required
-                    />
-                  </label>
-                  <label className="profile-modal-field">
-                    New password
-                    <input
-                      type="password"
-                      value={newPassword}
-                      onChange={(event) => setNewPassword(event.target.value)}
-                      minLength={6}
-                      required
-                    />
-                  </label>
-                  <label className="profile-modal-field">
-                    Repeat new password
-                    <input
-                      type="password"
-                      value={confirmPassword}
-                      onChange={(event) => setConfirmPassword(event.target.value)}
-                      required
-                    />
-                  </label>
-                </>
-              )}
+            {(modalError || error) && <p className="profile-modal-error">{modalError || error}</p>}
 
-              {(modalError || error) && (
-                <p className="profile-modal-error">{modalError || error}</p>
-              )}
-              <button
-                className="button button--submit profile-modal-submit"
-                type="submit"
-                disabled={isLoading}
-              >
-                Save changes
-              </button>
-            </form>
+            {modal === 'confirm-info' ? (
+              <div className="profile-modal-confirmation">
+                <p>Do you want to apply the new profile information?</p>
+                <div className="profile-modal-confirmation-actions">
+                  <button className="button button--neutral" type="button" onClick={closeModal}>
+                    No
+                  </button>
+                  <button
+                    className="button button--submit"
+                    type="button"
+                    onClick={handleInfoConfirm}
+                    disabled={isLoading}
+                  >
+                    Yes
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form className="profile-modal-form" noValidate onSubmit={handlePasswordSubmit}>
+                <label className="profile-modal-field">
+                  Current password
+                  <input
+                    type="password"
+                    value={currentPassword}
+                    onChange={(event) => setCurrentPassword(event.target.value)}
+                    required
+                  />
+                </label>
+                <label className="profile-modal-field">
+                  New password
+                  <input
+                    type="password"
+                    value={newPassword}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                    minLength={6}
+                    required
+                  />
+                </label>
+                <label className="profile-modal-field">
+                  Repeat new password
+                  <input
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    required
+                  />
+                </label>
+                <button
+                  className="button button--submit profile-modal-submit"
+                  type="submit"
+                  disabled={isLoading}
+                >
+                  Save changes
+                </button>
+              </form>
+            )}
           </section>
         </div>
       )}
