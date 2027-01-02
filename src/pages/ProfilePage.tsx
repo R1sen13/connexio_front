@@ -118,7 +118,7 @@ export function ProfilePage() {
             Connexio.
           </button>
           <button
-            className="profile-sidebar-toggle"
+            className="button button--neutral profile-sidebar-toggle"
             type="button"
             aria-label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setIsSidebarCollapsed((collapsed) => !collapsed)}
@@ -127,18 +127,35 @@ export function ProfilePage() {
           </button>
         </div>
 
-        <div className="profile-sidebar-actions">
-          <button
-            className="profile-button profile-button--danger"
-            type="button"
-            onClick={handleLogout}
-            disabled={isLoading}
-          >
-            Log out
-          </button>
-          <button className="profile-button" type="button" disabled>
-            Settings
-          </button>
+        <div className="profile-sidebar-bottom">
+          <div className="profile-sidebar-user">
+            <div className="profile-sidebar-avatar" aria-label="Avatar placeholder" role="img" />
+            <span className="profile-sidebar-nickname">{user.nickname}</span>
+          </div>
+
+          <div className="profile-sidebar-actions">
+            <button
+              className="button button--danger profile-sidebar-button"
+              type="button"
+              onClick={handleLogout}
+              disabled={isLoading}
+            >
+              <span className="profile-button-label">Log out</span>
+              <span className="profile-button-icon" aria-hidden="true">
+                ↪
+              </span>
+            </button>
+            <button
+              className="button button--neutral profile-sidebar-button"
+              type="button"
+              disabled
+            >
+              <span className="profile-button-label">Settings</span>
+              <span className="profile-button-icon" aria-hidden="true">
+                ⚙
+              </span>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -147,14 +164,12 @@ export function ProfilePage() {
           <h1 id="profile-title">Profile</h1>
 
           <div className="profile-avatar-row">
-            <div className="profile-avatar" aria-label="Avatar placeholder" role="img">
-              <span>?</span>
-            </div>
+            <div className="profile-avatar" aria-label="Avatar placeholder" role="img" />
             <div className="profile-avatar-actions">
-              <button className="profile-button" type="button" disabled>
+              <button className="button button--submit" type="button" disabled>
                 Change avatar
               </button>
-              <button className="profile-button profile-button--danger" type="button" disabled>
+              <button className="button button--danger" type="button" disabled>
                 Remove avatar
               </button>
             </div>
@@ -172,10 +187,18 @@ export function ProfilePage() {
           </div>
 
           <div className="profile-actions">
-            <button className="profile-button" type="button" onClick={() => openModal('info')}>
+            <button
+              className="button button--submit"
+              type="button"
+              onClick={() => openModal('info')}
+            >
               Change info
             </button>
-            <button className="profile-button" type="button" onClick={() => openModal('password')}>
+            <button
+              className="button button--neutral"
+              type="button"
+              onClick={() => openModal('password')}
+            >
               Change password
             </button>
           </div>
@@ -264,7 +287,7 @@ export function ProfilePage() {
                 <p className="profile-modal-error">{modalError || error}</p>
               )}
               <button
-                className="profile-button profile-modal-submit"
+                className="button button--submit profile-modal-submit"
                 type="submit"
                 disabled={isLoading}
               >

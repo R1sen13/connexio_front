@@ -153,13 +153,13 @@ export function AuthForm({ variant }: AuthFormProps) {
 
       <div className="auth-actions">
         <Link
-          className="auth-secondary"
+          className="button button--neutral"
           to={variant === 'register' ? '/login' : '/register'}
           onClick={handleVariantChange}
         >
           {variant === 'register' ? 'Log in' : 'Register'}
         </Link>
-        <button className="auth-submit" type="submit" disabled={isLoading}>
+        <button className="button button--submit" type="submit" disabled={isLoading}>
           {isLoading
             ? variant === 'register'
               ? 'Signing up...'
