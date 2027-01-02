@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { AuthenticationData, ProfileResponse } from '../types/auth.types.ts';
+import type { AuthenticationData, ProfileResponse, RegistrationData } from '../types/auth.types.ts';
 import { getProfile, login, logout, register } from '../api/auth.api.ts';
 
 export function useAuth() {
@@ -31,7 +31,7 @@ export function useAuth() {
   );
 
   const signUp = useCallback(
-    async (data: AuthenticationData) => {
+    async (data: RegistrationData) => {
       return execute(() => register(data));
     },
     [execute],
