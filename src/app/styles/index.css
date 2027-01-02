@@ -82,6 +82,7 @@ a {
   font-weight: 400;
   letter-spacing: 0.03em;
   line-height: 0.92;
+  min-height: 0.92em;
 }
 
 .auth-form {
