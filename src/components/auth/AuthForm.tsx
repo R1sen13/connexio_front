@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.ts';
 import { getAuthFieldError, type AuthField } from './auth-validation.ts';
 
@@ -10,6 +10,7 @@ type AuthFormProps = {
 };
 
 export function AuthForm({ variant }: AuthFormProps) {
+  const navigate = useNavigate();
   const [nickname, setNickname] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,13 +38,21 @@ export function AuthForm({ variant }: AuthFormProps) {
     }
 
     if (variant === 'register') {
-      await signUp({
+      const result = await signUp({
         nickname: nickname.trim(),
         email,
         password,
       });
+
+      if (result) {
+        navigate('/profile');
+      }
     } else {
-      await signIn({ email, password });
+      const result = await signIn({ email, password });
+
+      if (result) {
+        navigate('/profile');
+      }
     }
   }
 

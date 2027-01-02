@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { AuthLayout } from '../components/auth/AuthLayout.tsx';
 import { NotFoundPage } from '../pages/NotFoundPage.tsx';
+import { ProfilePage } from '../pages/ProfilePage.tsx';
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ export const router = createBrowserRouter([
             path: 'register',
           },
         ],
+      },
+      {
+        path: 'profile',
+        element: <ProfilePage />,
       },
       {
         path: '*',
